@@ -3,7 +3,7 @@
 ## Velog Dashboard
 
 - **📅 진행 기간** 2024. 11 ~ ONGOING
-- **💻 서비스 URL** [https://velog-dashboard.kro.kr/](https://velog-dashboard.kro.kr/?utm_source=github&utm_medium=repo) (서비스 체험 가능!)
+- **💻 서비스 종료 안내** 2026년 12월 31일 밤 11시에 서비스를 종료합니다. 조회수 통계는 velog의 [내 통계](https://velog.io/stats)에서 확인할 수 있습니다.
 
 ## INTRO
 
