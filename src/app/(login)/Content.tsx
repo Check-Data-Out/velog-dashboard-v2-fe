@@ -55,20 +55,6 @@ export const Content = () => {
               Velog Dashboard는 12월 31일 밤 11시에 서비스를 종료합니다.{' '}
               <br className="max-MBI:hidden" />새 통계는 더 이상 쌓이지 않습니다.
             </p>
-            <p className="text-TEXT-ALT text-INPUT-4">
-              서비스 종료에 맞춰 개인정보 처리방침이 바뀝니다.
-              <br />
-              바뀌는 내용과 시행일은{' '}
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href={URLS.PRIVACY_POLICY}
-                className="text-PRIMARY-MAIN underline underline-offset-2"
-              >
-                처리방침
-              </a>
-              에서 확인해 주세요.
-            </p>
           </div>
           <Input
             id="access"

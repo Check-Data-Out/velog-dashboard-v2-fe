@@ -31,16 +31,4 @@ describe('로그인 Content 서비스 종료 안내', () => {
       screen.getByText(/Velog Dashboard는 12월 31일 밤 11시에 서비스를 종료합니다\./),
     ).toHaveTextContent('새 통계는 더 이상 쌓이지 않습니다.');
   });
-
-  it('처리방침이 바뀐다는 안내와 처리방침 링크를 보여 준다', () => {
-    renderContent();
-
-    expect(screen.getByText(/서비스 종료에 맞춰 개인정보 처리방침이 바뀝니다\./)).toHaveTextContent(
-      '바뀌는 내용과 시행일은 처리방침에서 확인해 주세요.',
-    );
-    expect(screen.getByRole('link', { name: '처리방침' })).toHaveAttribute(
-      'href',
-      'https://nuung.notion.site/privacy-policy',
-    );
-  });
 });
