@@ -51,7 +51,7 @@ export const Notice = () => {
         className={`transition-all shrink-0 duration-300 flex items-center justify-center gap-2 w-full overflow-hidden  bg-BORDER-SUB ${show ? 'h-[50px]' : 'h-[0px] invisible'}`}
       >
         <h1 className="text-TEXT-MAIN text-SUBTITLE-4 max-MBI:text-SUBTITLE-5">
-          📣 새로운 업데이트를 확인해보세요!
+          📣 서비스 종료 안내를 확인해 주세요
         </h1>
         <button
           className="text-PRIMARY-MAIN hover:text-PRIMARY-SUB text-SUBTITLE-4 transition-all duration-300 max-MBI:text-SUBTITLE-5"

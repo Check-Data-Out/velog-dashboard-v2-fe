@@ -65,6 +65,20 @@ describe('Notice', () => {
     expect(screen.queryByRole('button', { name: '확인하기' })).not.toBeInTheDocument();
   });
 
+  it('최근 공지가 있으면 서비스 종료 안내를 확인하라는 배너를 보여 준다', async () => {
+    localStorage.clear();
+    mockInstance.mockResolvedValue({
+      posts: [{ id: 1, title: '공지', content: '', created_at: new Date().toISOString() }],
+    });
+
+    mountNotice();
+
+    expect(await screen.findByRole('button', { name: '확인하기' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: '📣 서비스 종료 안내를 확인해 주세요' }),
+    ).toBeInTheDocument();
+  });
+
   describe('공지 조회가 실패해도 페이지를 깨뜨리지 않고, 처리되지 않은 오류와 5xx 만 토스트 없이 보고해야 한다', () => {
     it('네트워크 단절(TypeError)이면 형제 노드를 유지하고 notice 태그로 1회 보고한다', async () => {
       const error = new TypeError('Failed to fetch');

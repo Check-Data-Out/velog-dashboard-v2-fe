@@ -36,20 +36,40 @@ export const Content = () => {
   const { mutate: sampleMutate } = useMutation({ mutationFn: sampleLogin, ...mutationOptions });
 
   return (
-    <main className="w-full h-full flex justify-center MBI:items-center max-MBI:p-[30px_25px]">
+    <main className="w-full h-full flex justify-center max-MBI:p-[30px_25px]">
       <form
         onSubmit={handleSubmit((data: LoginVo) => mutate(data))}
-        className="h-[480px] flex bg-BG-SUB rounded-[4px] max-MBI:bg-BG-MAIN max-MBI:h-fit max-MBI:w-full"
+        className="min-h-[480px] MBI:my-auto flex bg-BG-SUB rounded-[4px] max-MBI:bg-BG-MAIN max-MBI:h-fit max-MBI:min-h-0 max-MBI:w-full"
       >
-        <div className="w-[220px] h-full bg-BG-ALT flex items-center justify-center max-MBI:hidden ">
+        <div className="w-[220px] bg-BG-ALT flex items-center justify-center max-MBI:hidden ">
           <Image width={96} height={96} src="/favicon.png" alt="로고 이미지" />
         </div>
-        <div className="w-[500px] h-full flex flex-col gap-[30px] items-center justify-center max-MBI:w-full">
+        <div className="w-[500px] py-[40px] flex flex-col gap-[30px] items-center justify-center max-MBI:w-full max-MBI:py-0">
           <h1
             className={`text-TEXT-MAIN text-TITLE-1 max-TBL:text-TITLE-2 max-MBI:text-SUBTITLE-3 ${responsiveStyle}`}
           >
             Velog Dashboard
           </h1>
+          <div className="w-[400px] flex flex-col gap-2 text-center break-keep max-MBI:w-full">
+            <p className="text-TEXT-MAIN text-INPUT-3">
+              Velog Dashboard는 12월 31일 밤 11시에 서비스를 종료합니다.{' '}
+              <br className="max-MBI:hidden" />새 통계는 더 이상 쌓이지 않습니다.
+            </p>
+            <p className="text-TEXT-ALT text-INPUT-4">
+              서비스 종료에 맞춰 개인정보 처리방침이 바뀝니다.
+              <br />
+              바뀌는 내용과 시행일은{' '}
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={URLS.PRIVACY_POLICY}
+                className="text-PRIMARY-MAIN underline underline-offset-2"
+              >
+                처리방침
+              </a>
+              에서 확인해 주세요.
+            </p>
+          </div>
           <Input
             id="access"
             size="LARGE"
