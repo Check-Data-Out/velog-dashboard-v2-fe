@@ -372,7 +372,7 @@ describe('모달', () => {
       cy.waitForPageLoad();
 
       // Notice 컴포넌트: h-[50px] 배너 표시
-      cy.contains('📣 서비스 종료 안내를 확인해 주세요').should('be.visible');
+      cy.contains('📣 새로운 업데이트를 확인해보세요!').should('be.visible');
       cy.contains('확인하기').should('be.visible');
     });
 
@@ -407,7 +407,7 @@ describe('모달', () => {
       cy.contains('확인하기').click();
 
       // 클릭 후 setShow(false) → 배너 숨김
-      cy.contains('📣 서비스 종료 안내를 확인해 주세요').should('not.be.visible');
+      cy.contains('📣 새로운 업데이트를 확인해보세요!').should('not.be.visible');
     });
 
     it('4일 이상 지난 공지는 배너가 표시되지 않아야 한다', () => {
@@ -416,7 +416,7 @@ describe('모달', () => {
       cy.reload();
       cy.waitForPageLoad();
 
-      cy.contains('📣 서비스 종료 안내를 확인해 주세요').should('not.be.visible');
+      cy.contains('📣 새로운 업데이트를 확인해보세요!').should('not.be.visible');
     });
 
     it('공지사항 API 오류 시 배너가 표시되지 않아야 한다', () => {
@@ -428,7 +428,7 @@ describe('모달', () => {
 
       // 실패 응답이 도착한 뒤에도 배너는 숨겨지고 본문(#forTest 는 사이드바 aside)은 유지되어야 한다
       cy.wait('@errorNotisAPI');
-      cy.contains('📣 서비스 종료 안내를 확인해 주세요').should('not.be.visible');
+      cy.contains('📣 새로운 업데이트를 확인해보세요!').should('not.be.visible');
       cy.get('#forTest').should('be.visible');
     });
   });
