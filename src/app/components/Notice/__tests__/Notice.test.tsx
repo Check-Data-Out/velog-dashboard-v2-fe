@@ -65,6 +65,21 @@ describe('Notice', () => {
     expect(screen.queryByRole('button', { name: '확인하기' })).not.toBeInTheDocument();
   });
 
+  it.each([
+    ['서비스 종료 안내 (12월 31일)', '📣 서비스 종료 안내를 확인해 주세요'],
+    ['새로운 기능 업데이트', '📣 새로운 업데이트를 확인해보세요!'],
+  ])('최근 공지가 「%s」이면 배너에 「%s」를 보여 준다', async (title, message) => {
+    localStorage.clear();
+    mockInstance.mockResolvedValue({
+      posts: [{ id: 1, title, content: '', created_at: new Date().toISOString() }],
+    });
+
+    mountNotice();
+
+    expect(await screen.findByRole('button', { name: '확인하기' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: message })).toBeInTheDocument();
+  });
+
   describe('공지 조회가 실패해도 페이지를 깨뜨리지 않고, 처리되지 않은 오류와 5xx 만 토스트 없이 보고해야 한다', () => {
     it('네트워크 단절(TypeError)이면 형제 노드를 유지하고 notice 태그로 1회 보고한다', async () => {
       const error = new TypeError('Failed to fetch');

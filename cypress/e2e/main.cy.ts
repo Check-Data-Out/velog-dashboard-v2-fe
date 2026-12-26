@@ -159,11 +159,10 @@ describe('메인 페이지', () => {
   });
 
   describe('정렬 및 필터', () => {
-    it('정렬 컨트롤(체크박스, 드롭다운, 새로고침)이 존재해야 한다', () => {
+    it('정렬 컨트롤(체크박스, 드롭다운)이 존재해야 한다', () => {
       // Check 컴포넌트는 label > div(시각적) + input.hidden 구조
       cy.contains('오름차순').should('be.visible');
       cy.get('select').should('exist');
-      cy.contains('새로고침').should('be.visible');
     });
 
     it('오름차순 체크박스를 토글하면 URL 파라미터가 변경되어야 한다', () => {
@@ -201,75 +200,6 @@ describe('메인 페이지', () => {
       cy.contains('마지막 업데이트').should('exist');
       // lastUpdatedDate: '2025-01-09T00:00:00Z' → KST '2025-01-09'
       cy.get('body').should('contain.text', '2025');
-    });
-  });
-
-  describe('새로고침 버튼', () => {
-    it('새로고침 버튼이 초기에는 활성화되어 있어야 한다', () => {
-      cy.contains('button', '새로고침').should('not.be.disabled');
-    });
-
-    it('새로고침 버튼 클릭 시 비활성화되어야 한다', () => {
-      cy.contains('button', '새로고침').click();
-      cy.wait('@statsRefreshAPI');
-
-      // status=true → disabled={true}
-      // cy.contains('button', '새로고침') 은 <button> 요소만 찾으므로 토스트 div와 구별됨
-      cy.contains('button', '새로고침').should('be.disabled');
-    });
-
-    it('새로고침 클릭 시 시작 토스트가 표시되어야 한다', () => {
-      cy.contains('button', '새로고침').click();
-      cy.wait('@statsRefreshAPI');
-
-      cy.contains('통계 새로고침이 시작되었습니다!').should('be.visible');
-    });
-
-    it('새로고침 완료 응답 수신 시 버튼이 재활성화되고 완료 토스트가 표시되어야 한다', () => {
-      // 5초 뒤 다시 조회하는 setTimeout 을 당기기 위해 이 테스트만 시간을 멈춘다
-      cy.clock();
-      cy.contains('button', '새로고침').click();
-      cy.wait('@statsRefreshAPI');
-
-      // onSuccess 처리 완료 확인: 버튼 비활성화 = setStatus(true) + React 재렌더 완료
-      // 이 시점에 setTimeout(() => refresh(), 5000)이 fake clock에 등록되어 있음
-      cy.contains('button', '새로고침').should('be.disabled');
-
-      // 5초 후 2차 폴링 → 완료(409 + lastUpdatedAt) 반환
-      cy.intercept('POST', '**/api/stats-refresh', {
-        statusCode: 409,
-        body: {
-          success: false,
-          message: '이미 새로고침이 완료되었습니다.',
-          data: { lastUpdatedAt: '2025-01-09T10:00:00Z' },
-          error: { name: 'StatsAlreadyRefreshedError', message: '이미 새로고침이 완료되었습니다.' },
-        },
-      }).as('statsRefreshCompletedAPI');
-
-      cy.tick(1000 * 5);
-      // 5초 대기만 당기고, 응답 뒤 상태 반영(쿼리 라이브러리의 알림 예약 포함)은 실제 시간으로 흘려보낸다
-      cy.clock().then((clock) => clock.restore());
-      cy.wait('@statsRefreshCompletedAPI');
-
-      cy.contains('button', '새로고침').should('not.be.disabled');
-      cy.contains('새로고침이 완료되었습니다!').should('be.visible');
-    });
-
-    it('이미 새로고침이 완료된 상태에서 버튼 클릭 시 오류 토스트가 표시되어야 한다', () => {
-      cy.intercept('POST', '**/api/stats-refresh', {
-        statusCode: 409,
-        body: {
-          success: false,
-          message: '이미 최신 상태입니다.',
-          data: { lastUpdatedAt: '2025-01-09T10:00:00Z' },
-          error: { name: 'StatsAlreadyRefreshedError', message: '이미 최신 상태입니다.' },
-        },
-      }).as('alreadyRefreshedAPI');
-
-      cy.contains('button', '새로고침').click();
-      cy.wait('@alreadyRefreshedAPI');
-
-      cy.get('.Toastify__toast').should('be.visible');
     });
   });
 

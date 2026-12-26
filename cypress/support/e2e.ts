@@ -126,12 +126,6 @@ beforeEach(() => {
     '**/api/qr-login/status*',
     BaseSuccess(qrLoginPendingStatusData, 'QR 로그인 상태 조회에 성공하였습니다.'),
   ).as('qrLoginStatusAPI');
-
-  cy.intercept(
-    'POST',
-    '**/api/stats-refresh',
-    BaseSuccess({}, '통계 새로고침이 시작되었습니다.'),
-  ).as('statsRefreshAPI');
 });
 
 /* eslint-disable @typescript-eslint/no-namespace */

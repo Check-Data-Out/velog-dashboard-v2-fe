@@ -2,16 +2,16 @@
 
 ## Velog Dashboard
 
-- **📅 진행 기간** 2024. 11 ~ ONGOING
-- **💻 서비스 URL** [https://velog-dashboard.kro.kr/](https://velog-dashboard.kro.kr/?utm_source=github&utm_medium=repo) (서비스 체험 가능!)
+- **📅 진행 기간** 2024. 11 ~ 2026. 12
+- **💻 서비스 종료 안내** 서비스 종료 시각은 2026년 12월 31일 밤 11시입니다. 조회수 통계는 velog의 [내 통계](https://velog.io/stats)에서 확인할 수 있습니다.
 
 ## INTRO
 
 통계 기능이 부실한 블로그 서비스들을 위한 **블로그 통계 대시보드 서비스**입니다.
 
-현재는 Velog 게시물 통계 조회 기능을 제공하고 있으며, 추후 통계 리더보드 및 타 서비스와의 연동을 계획하고 있습니다.
+Velog 게시물의 통계 조회와 통계 리더보드 기능을 제공했습니다.
 
-현재 <ins>**200+**</ins>명의 유저들이 서비스를 사용하고 있으며, <ins>**20000+**</ins>개의 게시물의 통계를 관리하고 있습니다.
+<ins>**200+**</ins>명의 유저들이 서비스를 사용했으며, <ins>**20000+**</ins>개의 게시물의 통계를 관리했습니다.
 
 또한, 프로젝트 초기부터 배포까지의 [회고록](https://velog.io/@six-standard/series/Velog-Dashboard-%EC%B0%B8%EC%97%AC%EA%B8%B0)을 매주 작성하였습니다.
 

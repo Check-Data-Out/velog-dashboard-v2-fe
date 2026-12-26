@@ -57,7 +57,8 @@ jobs:
       - name: Run Cypress tests
         uses: cypress-io/github-action@v6
         with:
-          browser: chrome
+          # Chrome 159 에서 Cypress 16.2.0 이 시작하자마자 종료돼 내장 브라우저를 쓴다
+          browser: electron
           record: false
           wait-on: 'http://127.0.0.1:3000'
           wait-on-timeout: 120
